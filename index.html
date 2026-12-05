@@ -54,7 +54,6 @@
     <p id="status">Opening your wallet app automatically...</p>
     <div id="details" class="details" style="display:none;"></div>
     <a id="payBtn" class="btn" href="#">Tap Here to Pay</a>
-    <a id="altBtn" class="btn" href="#" style="display:none;margin-top:10px;background:#eee;color:#222;font-size:14px;">Open Freecharge Direct (Fallback)</a>
   </div>
 
   <script>
@@ -70,36 +69,16 @@
       }
 
       var btn = document.getElementById("payBtn");
-      var altBtn = document.getElementById("altBtn");
-      var launchUrl = target;
+      btn.href = target;
 
       try {
         var qIndex = target.indexOf("?");
         if (qIndex !== -1) {
           var q = new URLSearchParams(target.slice(qIndex + 1));
-          if (q.get("amount") && !q.get("am")) {
-            target += "&am=" + encodeURIComponent(q.get("amount"));
-          } else if (q.get("am") && !q.get("amount")) {
-            target += "&amount=" + encodeURIComponent(q.get("am"));
-          }
-          launchUrl = target;
-
           var name = q.get("name") || q.get("pn") || q.get("receiverName");
           var amt = q.get("amount") || q.get("am");
           var upi = q.get("pa") || q.get("receiverVpa");
           var note = q.get("note") || q.get("tn") || q.get("remarks");
-
-          if (/^freecharge:\/\//i.test(target) && upi && amt && /android/i.test(navigator.userAgent)) {
-            var fcIntent = "intent://pay?pa=" + encodeURIComponent(upi)
-              + "&pn=" + encodeURIComponent(name || "Payee")
-              + "&am=" + encodeURIComponent(amt)
-              + "&cu=INR"
-              + (note ? "&tn=" + encodeURIComponent(note) : "")
-              + "#Intent;scheme=upi;package=com.freecharge.android;end";
-            altBtn.href = target + "&txnAmount=" + encodeURIComponent(amt);
-            altBtn.style.display = "block";
-            launchUrl = fcIntent;
-          }
 
           var lines = [];
           if (name) lines.push("<b>Name:</b> " + name);
@@ -116,8 +95,7 @@
         }
       } catch (e) {}
 
-      btn.href = launchUrl;
-      window.location.href = launchUrl;
+      window.location.href = target;
     })();
   </script>
 </body>
