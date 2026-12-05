@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opening Payment App...</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h2 { margin: 0 0 10px; font-size: 20px; }
+    p { color: #555; font-size: 14px; margin: 0 0 18px; word-break: break-word; }
+    .btn {
+      display: block;
+      background: #ffc107;
+      color: #000;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .details {
+      text-align: left;
+      background: #f9f9fb;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Redirecting to Payment App</h2>
+    <p id="status">Opening your wallet app automatically...</p>
+    <div id="details" class="details" style="display:none;"></div>
+    <a id="payBtn" class="btn" href="#">Tap Here to Pay</a>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var target = params.get("to");
+      var allowed = /^(mobikwik|freecharge|paytmmp|upi|mv|phonepe|gpay|tez|bhim):\/\//i;
+
+      if (!target || !allowed.test(target)) {
+        document.getElementById("status").textContent = "Invalid or missing payment link.";
+        document.getElementById("payBtn").style.display = "none";
+        return;
+      }
+
+      var btn = document.getElementById("payBtn");
+      btn.href = target;
+
+      try {
+        var qIndex = target.indexOf("?");
+        if (qIndex !== -1) {
+          var q = new URLSearchParams(target.slice(qIndex + 1));
+          var lines = [];
+          if (q.get("name") || q.get("pn")) lines.push("<b>Name:</b> " + (q.get("name") || q.get("pn")));
+          if (q.get("amount") || q.get("am")) lines.push("<b>Amount:</b> ₹" + (q.get("amount") || q.get("am")));
+          if (q.get("account")) lines.push("<b>Account:</b> " + q.get("account"));
+          if (q.get("ifsc")) lines.push("<b>IFSC:</b> " + q.get("ifsc"));
+          if (q.get("pa")) lines.push("<b>UPI:</b> " + q.get("pa"));
+          if (q.get("note") || q.get("tn")) lines.push("<b>Note:</b> " + (q.get("note") || q.get("tn")));
+          if (lines.length) {
+            var box = document.getElementById("details");
+            box.innerHTML = lines.join("<br>");
+            box.style.display = "block";
+          }
+        }
+      } catch (e) {}
+
+      window.location.href = target;
+    })();
+  </script>
+</body>
+</html>
