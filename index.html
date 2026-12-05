@@ -75,6 +75,12 @@
         var qIndex = target.indexOf("?");
         if (qIndex !== -1) {
           var q = new URLSearchParams(target.slice(qIndex + 1));
+          if (q.get("amount") && !q.get("am")) {
+            target += "&am=" + encodeURIComponent(q.get("amount"));
+          } else if (q.get("am") && !q.get("amount")) {
+            target += "&amount=" + encodeURIComponent(q.get("am"));
+          }
+          btn.href = target;
           var lines = [];
           if (q.get("name") || q.get("pn")) lines.push("<b>Name:</b> " + (q.get("name") || q.get("pn")));
           if (q.get("amount") || q.get("am")) lines.push("<b>Amount:</b> ₹" + (q.get("amount") || q.get("am")));
