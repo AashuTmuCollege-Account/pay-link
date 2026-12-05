@@ -82,12 +82,16 @@
           }
           btn.href = target;
           var lines = [];
-          if (q.get("name") || q.get("pn") || q.get("receiverName")) lines.push("<b>Name:</b> " + (q.get("name") || q.get("pn") || q.get("receiverName")));
-          if (q.get("amount") || q.get("am")) lines.push("<b>Amount:</b> ₹" + (q.get("amount") || q.get("am")));
+          var name = q.get("name") || q.get("pn") || q.get("receiverName");
+          var amt = q.get("amount") || q.get("am");
+          var upi = q.get("pa") || q.get("receiverVpa");
+          var note = q.get("note") || q.get("tn") || q.get("remarks");
+          if (name) lines.push("<b>Name:</b> " + name);
+          if (amt) lines.push("<b>Amount:</b> ₹" + amt);
           if (q.get("account")) lines.push("<b>Account:</b> " + q.get("account"));
           if (q.get("ifsc")) lines.push("<b>IFSC:</b> " + q.get("ifsc"));
-          if (q.get("pa") || q.get("receiverVpa")) lines.push("<b>UPI:</b> " + (q.get("pa") || q.get("receiverVpa")));
-          if (q.get("note") || q.get("tn") || q.get("remarks")) lines.push("<b>Note:</b> " + (q.get("note") || q.get("tn") || q.get("remarks")));
+          if (upi) lines.push("<b>UPI:</b> " + upi);
+          if (note) lines.push("<b>Note:</b> " + note);
           if (lines.length) {
             var box = document.getElementById("details");
             box.innerHTML = lines.join("<br>");
