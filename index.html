@@ -79,12 +79,28 @@
           var amt = q.get("amount") || q.get("am");
           var upi = q.get("pa") || q.get("receiverVpa");
           var note = q.get("note") || q.get("tn") || q.get("remarks");
+          var acct = q.get("account");
+          var ifsc = q.get("ifsc");
+
+          if (q.get("data")) {
+            try {
+              var pp = JSON.parse(atob(q.get("data")));
+              var p2p = pp.p2pPaymentCheckoutParams || {};
+              var c = pp.contact || {};
+              name = name || c.accountHolderName || c.cbsName;
+              amt = amt || p2p.initialAmount;
+              upi = upi || c.vpa;
+              acct = acct || c.accountNumber;
+              ifsc = ifsc || c.ifscCode;
+              note = note || p2p.note;
+            } catch (e2) {}
+          }
 
           var lines = [];
           if (name) lines.push("<b>Name:</b> " + name);
           if (amt) lines.push("<b>Amount:</b> ₹" + amt);
-          if (q.get("account")) lines.push("<b>Account:</b> " + q.get("account"));
-          if (q.get("ifsc")) lines.push("<b>IFSC:</b> " + q.get("ifsc"));
+          if (acct) lines.push("<b>Account:</b> " + acct);
+          if (ifsc) lines.push("<b>IFSC:</b> " + ifsc);
           if (upi) lines.push("<b>UPI:</b> " + upi);
           if (note) lines.push("<b>Note:</b> " + note);
           if (lines.length) {
