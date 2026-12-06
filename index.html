@@ -88,7 +88,9 @@
               var p2p = pp.p2pPaymentCheckoutParams || {};
               var c = pp.contact || {};
               name = name || c.accountHolderName || c.cbsName;
-              amt = amt || p2p.initialAmount;
+              if (!amt && p2p.initialAmount != null) {
+                amt = (Number(p2p.initialAmount) / 100).toFixed(2);
+              }
               upi = upi || c.vpa;
               acct = acct || c.accountNumber;
               ifsc = ifsc || c.ifscCode;
