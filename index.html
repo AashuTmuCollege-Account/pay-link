@@ -99,15 +99,23 @@
           }
 
           var lines = [];
-          if (name) lines.push("<b>Name:</b> " + name);
-          if (amt) lines.push("<b>Amount:</b> ₹" + amt);
-          if (acct) lines.push("<b>Account:</b> " + acct);
-          if (ifsc) lines.push("<b>IFSC:</b> " + ifsc);
-          if (upi) lines.push("<b>UPI:</b> " + upi);
-          if (note) lines.push("<b>Note:</b> " + note);
+          if (name) lines.push(["Name", name]);
+          if (amt) lines.push(["Amount", "₹" + amt]);
+          if (acct) lines.push(["Account", acct]);
+          if (ifsc) lines.push(["IFSC", ifsc]);
+          if (upi) lines.push(["UPI", upi]);
+          if (note) lines.push(["Note", note]);
           if (lines.length) {
             var box = document.getElementById("details");
-            box.innerHTML = lines.join("<br>");
+            box.textContent = "";
+            lines.forEach(function (pair) {
+              var row = document.createElement("div");
+              var b = document.createElement("b");
+              b.textContent = pair[0] + ": ";
+              row.appendChild(b);
+              row.appendChild(document.createTextNode(String(pair[1])));
+              box.appendChild(row);
+            });
             box.style.display = "block";
           }
         }
